@@ -10,7 +10,8 @@ import {
   LineElement,
   ArcElement,
 } from "chart.js";
-export default defineNuxtPlugin((nuxtApp) => {
+
+export default defineNuxtPlugin((_nuxtApp) => {
   ChartJS.register(
     Title,
     Tooltip,
@@ -23,5 +24,5 @@ export default defineNuxtPlugin((nuxtApp) => {
     ArcElement
   );
 
-  ChartJS.defaults.backgroundColor = "pink";
+  // ChartJS.defaults.backgroundColor = "pink"; // default background color
 });

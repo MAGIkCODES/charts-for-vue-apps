@@ -8,6 +8,7 @@ fetch(
 )
   .then(async (res) => (weatherData.value = await res.json()))
   .catch((error) => alert(error.message));
+
 const chartData = computed((): ChartData<"line"> => {
   return {
     labels: weatherData.value.hourly.time.map(
@@ -16,16 +17,21 @@ const chartData = computed((): ChartData<"line"> => {
     datasets: [
       {
         label: "Temperature",
-        // backgroundColor: "#c82834",
+        backgroundColor: "#c82834",
         data: weatherData.value.hourly.temperature_2m,
       },
     ],
   };
 });
 </script>
+
 <template>
-  <Line v-if="weatherData" :data="chartData" />
+  <Line 
+    v-if="weatherData" 
+    :data="chartData" 
+  />
 </template>
+
 <style>
 body {
   padding: 50px;

@@ -24,13 +24,13 @@ const chartData = computed((): ChartData<"pie"> => {
     labels: repos,
     datasets: [
       {
-        // backgroundColor: [
-        //   "#41B883",
-        //   "#149eca",
-        //   "#c30e2e",
-        //   "#f96743",
-        //   // "#043271",
-        // ],
+        backgroundColor: [
+          "#41B883",
+          "#149eca",
+          "#c30e2e",
+          "#f96743",
+          // "#043271",
+        ],
         label: "Stars",
         data: repoData.value.map((repo) => repo.stargazers_count),
       },
@@ -39,16 +39,19 @@ const chartData = computed((): ChartData<"pie"> => {
 });
 </script>
 <template>
-  <div style="display: flex; justify-content: center; height: 500px">
+  <div style="display: flex; justify-content: center;">
     <Pie
       v-if="repoData.length === repos.length"
       :data="chartData"
       :options="{
         cutout: '80%',
+        // responsive: true,
+        maintainAspectRatio: false,
       }"
     />
   </div>
 </template>
+
 <style>
 body {
   padding: 50px;
